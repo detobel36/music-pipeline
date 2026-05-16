@@ -1,0 +1,17 @@
+{
+  "name": "music-pipeline",
+  "private": true,
+  "workspaces": [
+    "apps/frontend",
+    "packages/*"
+  ],
+  "scripts": {
+    "gen:openapi": "./scripts/generate-openapi.sh",
+    "gen:client": "./scripts/generate-clients.sh",
+    "gen": "npm run gen:openapi && npm run gen:client",
+    "dev": "docker compose up --build"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0"
+  }
+}

@@ -1,0 +1,6 @@
+/data/
+/music/
+node_modules
+.next
+.venv
+__pycache__

@@ -1,0 +1,75 @@
+services:
+  core-api:
+    build:
+      context: ./apps/core-api
+    container_name: music-core-api
+    ports:
+      - '127.0.0.1:8000:8000'
+    volumes:
+      - ./data:/data
+      - ./packages/openapi-client:/openapi
+    environment:
+      - DATA_DIR=/data
+      - OPENAPI_DIR=/openapi
+      - WORKER_TOKEN=${WORKER_TOKEN:-dev-worker-token}
+      - WORKER_CLAIM_TIMEOUT_SECONDS=${WORKER_CLAIM_TIMEOUT_SECONDS:-900}
+      - PYTHONUNBUFFERED=1
+    # healthcheck:
+    #   test: ['CMD', 'curl', '-f', 'http://localhost:8000/health']
+    #   interval: 10s
+    #   timeout: 5s
+    #   retries: 5
+    #   start_period: 10s
+    restart: unless-stopped
+    networks:
+      - music-pipeline
+
+  worker:
+    build:
+      context: ./apps/worker
+    container_name: music-worker
+    depends_on:
+      - core-api
+        # condition: service_healthy
+    volumes:
+      - ./music:/music
+    environment:
+      - CORE_API_URL=http://core-api:8000
+      - WORKER_TOKEN=${WORKER_TOKEN:-dev-worker-token}
+      - MUSIC_DIR=/music
+      - POLL_INTERVAL_SECONDS=${POLL_INTERVAL_SECONDS:-5}
+      - WORKER_JOB_RETRIES=${WORKER_JOB_RETRIES:-3}
+      - WORKER_RETRY_BACKOFF_SECONDS=${WORKER_RETRY_BACKOFF_SECONDS:-2}
+      - CORE_API_TIMEOUT_SECONDS=${CORE_API_TIMEOUT_SECONDS:-10}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - music-pipeline
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend.Dockerfile
+    container_name: music-frontend
+    depends_on:
+      - core-api
+        # condition: service_healthy
+    ports:
+      - '127.0.0.1:3000:3000'
+    environment:
+      - NEXT_PUBLIC_CORE_API_URL=${NEXT_PUBLIC_CORE_API_URL:-http://localhost:8000}
+      - NODE_ENV=production
+    # healthcheck:
+    #   test: ['CMD', 'wget', '--quiet', '--tries=1', '--spider', 'http://localhost:3000']
+    #   interval: 10s
+    #   timeout: 5s
+    #   retries: 5
+    #   start_period: 15s
+    restart: unless-stopped
+    networks:
+      - music-pipeline
+
+networks:
+  music-pipeline:
+    driver: bridge

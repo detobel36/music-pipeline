@@ -1,0 +1,4 @@
+fastapi[standard]==0.136.1
+uvicorn[standard]==0.47.0
+PyYAML==6.0.3
+yt-dlp==2026.3.17
