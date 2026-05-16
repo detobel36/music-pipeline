@@ -31,6 +31,7 @@ class MetadataResolver:
     def resolve(
         self,
         youtube_info: dict[str, Any],
+        provided_metadata: dict[str, Any] | None = None,
     ) -> CanonicalMetadata:
         """Resolve metadata from YouTube download info using multiple providers.
         
@@ -50,8 +51,32 @@ class MetadataResolver:
         """
         self.logger.info(
             "starting metadata resolution",
-            extra={"title": youtube_info.get("title")},
+            extra={"title": youtube_info.get("title"), "has_provided_metadata": provided_metadata is not None},
         )
+
+        # Step 0: Check if high-confidence metadata was provided by core-api
+        if provided_metadata and provided_metadata.get("title") and provided_metadata.get("artist"):
+            self.logger.info(
+                "using provided metadata",
+                extra={
+                    "title": provided_metadata.get("title"),
+                    "artist": provided_metadata.get("artist"),
+                    "source": provided_metadata.get("source"),
+                },
+            )
+            return CanonicalMetadata(
+                title=provided_metadata["title"],
+                artists=[provided_metadata["artist"]],
+                album=provided_metadata.get("album") or "Unknown Album",
+                confidence=1.0,  # Explicitly provided metadata is trusted
+                sources={
+                    "provided": provided_metadata,
+                    "youtube": {
+                        "title": youtube_info.get("title"),
+                        "artist": youtube_info.get("uploader"),
+                    }
+                }
+            )
 
         # Step 1: Extract YouTube metadata
         youtube_result = self.youtube_provider.extract_from_info(youtube_info)

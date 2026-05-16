@@ -89,6 +89,7 @@ class WorkerTrackPayload(BaseModel):
     title: str
     sourceUrl: str
     fingerprint: str
+    metadata: dict[str, Any] = Field(default_factory=dict)
 
 
 class WorkerJobPayload(BaseModel):

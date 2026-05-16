@@ -14,6 +14,7 @@ class TrackPayload:
     title: str
     source_url: str
     fingerprint: str
+    metadata: dict[str, Any] = None
 
 
 @dataclass(frozen=True)
@@ -79,6 +80,7 @@ class CoreApiClient:
                     title=payload["track"]["title"],
                     source_url=payload["track"]["sourceUrl"],
                     fingerprint=payload["track"]["fingerprint"],
+                    metadata=payload["track"].get("metadata"),
                 ),
             )
             self.logger.info(

@@ -170,7 +170,10 @@ class JobConsumer:
 
             # Step 2: Resolve metadata from multiple sources
             try:
-                metadata = self.metadata_resolver.resolve(download_result.youtube_info)
+                metadata = self.metadata_resolver.resolve(
+                    download_result.youtube_info,
+                    provided_metadata=job.track.metadata
+                )
                 self.logger.info(
                     "metadata resolved",
                     extra={

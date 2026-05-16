@@ -28,6 +28,18 @@ def prepare_filesystem() -> None:
     store.ensure_json_file(settings.plugins_file, {"plugins": []})
     store.ensure_json_file(settings.dedup_index_file, {})
 
+    # Register ListenBrainz plugin
+    from app.models.plugins import PluginRecord
+    from app.dependencies import get_plugin_service
+    plugin_service = get_plugin_service()
+    plugin_service.register_plugin(
+        PluginRecord(
+            name="listenbrainz",
+            version="1.0.0",
+            description="Import recording recommendations from ListenBrainz",
+        )
+    )
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

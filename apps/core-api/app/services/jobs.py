@@ -111,6 +111,7 @@ class JobService:
                 title=title,
                 sourceUrl=updated.source_ref,
                 fingerprint=updated.fingerprint,
+                metadata=updated.payload,
             ),
         )
 
