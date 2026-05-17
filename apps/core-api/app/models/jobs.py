@@ -87,6 +87,8 @@ class JobCreatedResponse(BaseModel):
 
 class WorkerTrackPayload(BaseModel):
     title: str
+    artist: str | None = None
+    album: str | None = None
     sourceUrl: str
     fingerprint: str
 

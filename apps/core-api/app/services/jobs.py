@@ -109,6 +109,8 @@ class JobService:
             userId=updated.user_id,
             track=WorkerTrackPayload(
                 title=title,
+                artist=updated.payload.get("artist"),
+                album=updated.payload.get("album"),
                 sourceUrl=updated.source_ref,
                 fingerprint=updated.fingerprint,
             ),

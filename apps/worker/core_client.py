@@ -12,6 +12,8 @@ from urllib3.util.retry import Retry
 @dataclass(frozen=True)
 class TrackPayload:
     title: str
+    artist: str | None
+    album: str | None
     source_url: str
     fingerprint: str
 
@@ -77,6 +79,8 @@ class CoreApiClient:
                 user_id=payload["userId"],
                 track=TrackPayload(
                     title=payload["track"]["title"],
+                    artist=payload["track"].get("artist"),
+                    album=payload["track"].get("album"),
                     source_url=payload["track"]["sourceUrl"],
                     fingerprint=payload["track"]["fingerprint"],
                 ),
