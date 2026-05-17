@@ -357,7 +357,7 @@ docker run -d \
 3. **Worker isolation**: No access to `/data/`; stateless consumption via polling
 4. **Deduplication**: Content hash fingerprinting prevents duplicate ingestion
 5. **Event streaming**: SSE from `/events` allows real-time job monitoring in frontend
-6. **Plugin extensibility**: New import sources via `/import/plugin/{pluginName}` route
+6. **Plugin extensibility**: New import sources via `/import/plugin/{pluginName}` route. See [Plugin Development Guide](PLUGINS.md).
 
 ---
 
