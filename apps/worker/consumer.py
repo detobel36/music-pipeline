@@ -172,7 +172,9 @@ class JobConsumer:
             try:
                 metadata = self.metadata_resolver.resolve(
                     download_result.youtube_info,
-                    provided_metadata=job.track.metadata
+                    title=job.track.title,
+                    artist=job.track.artist,
+                    album=job.track.album,
                 )
                 self.logger.info(
                     "metadata resolved",

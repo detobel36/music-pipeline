@@ -87,9 +87,10 @@ class JobCreatedResponse(BaseModel):
 
 class WorkerTrackPayload(BaseModel):
     title: str
+    artist: str | None = None
+    album: str | None = None
     sourceUrl: str
     fingerprint: str
-    metadata: dict[str, Any] = Field(default_factory=dict)
 
 
 class WorkerJobPayload(BaseModel):

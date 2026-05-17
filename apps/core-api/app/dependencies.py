@@ -14,8 +14,6 @@ from app.services.jobs import JobService
 from app.services.plugins import PluginService
 from app.services.search import SearchService
 from app.services.users import UserService
-from app.services.listenbrainz import ListenBrainzService
-from app.services.listenbrainz_import import ListenBrainzImportService
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -68,20 +66,6 @@ def get_job_service() -> JobService:
 @lru_cache(maxsize=1)
 def get_search_service() -> SearchService:
     return SearchService()
-
-
-@lru_cache(maxsize=1)
-def get_listenbrainz_service() -> ListenBrainzService:
-    return ListenBrainzService()
-
-
-@lru_cache(maxsize=1)
-def get_listenbrainz_import_service() -> ListenBrainzImportService:
-    return ListenBrainzImportService(
-        get_listenbrainz_service(),
-        get_search_service(),
-        get_job_service(),
-    )
 
 
 def get_current_user(
