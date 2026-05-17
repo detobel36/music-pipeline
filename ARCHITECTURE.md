@@ -263,7 +263,7 @@ Workspace structure verified: ✅
 - ✅ Deduplication via content hashing
 - ✅ Job persistence and status tracking
 - ✅ Event streaming (SSE) support
-- ✅ Plugin extensibility hooks
+- ✅ Plugin extensibility hooks ([Documentation](PLUGINS.md))
 - ✅ Comprehensive documentation
 - ✅ npm workspace structure
 
